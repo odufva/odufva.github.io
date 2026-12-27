@@ -6,5 +6,5 @@ description:
 nav: True
 ---
 
-<embed src="https://odufva.github.io/assets/pdf/CV_Dufva_Dec2021.pdf" type="application/pdf" width="100%" height="800px"/>
+<embed src="{{ '/assets/pdf/cv_dufva_nov2026.pdf' | relative_url }}" type="application/pdf" width="100%" height="800px"/>
 

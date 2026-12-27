@@ -3,8 +3,9 @@ layout: page
 title: NK cell leukemia genomics
 description: Genomics and drug discovery in rare NK cell leukemias
 img: assets/img/ankl_paper.png
-importance: 3
+importance: 1
 category: cancer genomics
+redirect: https://doi.org/10.1038/s41467-018-03987-2
 ---
 
 Every project has a beautiful feature showcase page.
