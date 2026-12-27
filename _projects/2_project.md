@@ -3,8 +3,9 @@ layout: page
 title: CAR T cell functional genomics
 description: CRISPR functional genomics and high-throughput drug screens to tackle resistance to CAR T cell immunotherapy
 img: assets/img/cart_paper.png
-importance: 2
+importance: 3
 category: cancer immunology
+redirect: https://doi.org/10.1182/blood.2019002121
 ---
 
 Every project has a beautiful feature showcase page.

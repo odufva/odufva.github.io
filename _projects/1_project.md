@@ -3,9 +3,10 @@ layout: page
 title: Blood cancer immune landscape
 description: Investigating the interplay between blood cancer genomics and immunity
 img: assets/img/hemap_paper.png
-importance: 1
+importance: 2
 category: cancer immunology
 github: https://github.com/systemsgenomics/ImmunogenomicLandscape-BloodCancers
+redirect: https://doi.org/10.1016/j.ccell.2020.06.002
 ---
 
 Every project has a beautiful feature showcase page.

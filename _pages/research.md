@@ -4,7 +4,7 @@ title: research
 permalink: /projects/
 description: Examples of research projects I have worked on.
 nav: true
-display_categories: [cancer immunology, cancer genomics]
+display_categories: [population-scale single-cell genomics, genetic engineering, tissue atlasing, cancer immunology, cancer genomics]
 horizontal: false
 ---
 <div class="projects">

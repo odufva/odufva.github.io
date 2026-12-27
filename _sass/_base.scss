@@ -361,8 +361,15 @@ footer.sticky-bottom {
   }
 
   .grid-item {
-    width: 250px;
-    margin-bottom: 10px;
+    width: 100%; // one full-width card per row so paper figures are legible
+    margin-bottom: 20px;
+
+    .card img {
+      width: 100%;
+      max-height: 450px;
+      object-fit: contain; // keep square/tall figures from getting huge
+      background: #fff;
+    }
   }
 
   h2.category {
