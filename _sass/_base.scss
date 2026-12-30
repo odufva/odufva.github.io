@@ -373,7 +373,7 @@ footer.sticky-bottom {
   }
 
   h2.category {
-    color: var(--global-divider-color);
+    color: var(--global-heading-grey);
     border-bottom: 1px solid var(--global-divider-color);
     padding-top: 0.5rem;
     margin-top: 2rem;
@@ -401,7 +401,7 @@ footer.sticky-bottom {
     }
   }
   h2.year {
-    color: var(--global-divider-color);
+    color: var(--global-heading-grey);
     border-top: 1px solid var(--global-divider-color);
     padding-top: 1rem;
     margin-top: 2rem;
@@ -569,4 +569,31 @@ html.transition *:after {
   color: var(--global-text-color-light);
   font-size: 0.875rem;
   padding-top: 0.25rem;
+}
+
+// Co-first (*) / co-last (#) author markers and their legend
+.author-mark {
+  font-weight: bold;
+  color: var(--global-theme-color);
+  margin-left: 1px;
+}
+.author-legend {
+  font-size: 0.85rem;
+  color: var(--global-text-color-light);
+  sup {
+    font-weight: bold;
+    color: var(--global-theme-color);
+  }
+}
+
+// X (formerly Twitter) logo: inline SVG, since Font Awesome 5 has no X icon
+.social .contact-icons a .x-logo {
+  width: 0.8em;
+  height: 0.8em;
+  vertical-align: -0.02em;
+  fill: var(--global-text-color);
+  transition: all 0.2s ease-in-out;
+}
+.social .contact-icons a:hover .x-logo {
+  fill: var(--global-theme-color);
 }
