@@ -1,0 +1,45 @@
+{%- comment -%}
+  Author list for a bibliography entry.
+  Marks co-first authors with * and co-last authors with #, using the optional bib fields
+  `cofirst` (number of co-first authors at the start) and `colast` (number of co-last authors at the end).
+  With short=true, only the co-first and co-last authors are listed, with "…" for everyone in between
+  (entries without those fields show the first and last author).
+{%- endcomment -%}
+{%- assign nf = entry.cofirst | default: 1 | plus: 0 -%}
+{%- assign nl = entry.colast | default: 1 | plus: 0 -%}
+{%- assign gap = false -%}
+{%- for author in entry.author_array -%}
+  {%- assign in_first = false -%}{%- if forloop.index <= nf -%}{%- assign in_first = true -%}{%- endif -%}
+  {%- assign in_last = false -%}{%- if forloop.rindex <= nl -%}{%- assign in_last = true -%}{%- endif -%}
+  {%- if include.short and in_first == false and in_last == false -%}
+    {%- unless gap %} …, {% assign gap = true -%}{%- endunless -%}
+    {%- continue -%}
+  {%- endif -%}
+
+  {%- assign author_is_self = false -%}
+  {%- if author.last == site.scholar.last_name and site.scholar.first_name contains author.first -%}
+    {%- assign author_is_self = true -%}
+  {%- endif -%}
+  {%- assign coauthor_url = nil -%}
+  {%- if site.data.coauthors[author.last] -%}
+    {%- for coauthor in site.data.coauthors[author.last] -%}
+      {%- if coauthor.firstname contains author.first -%}{%- assign coauthor_url = coauthor.url -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+
+  {%- capture name -%}{%- if author.prefix and author.prefix != "" -%}{{ author.prefix }} {% endif -%}{{ author.last }}, {{ author.first }}{%- endcapture -%}
+  {%- assign marker = "" -%}
+  {%- if nf > 1 and in_first -%}{%- assign marker = "*" -%}{%- endif -%}
+  {%- if nl > 1 and in_last -%}{%- assign marker = marker | append: "#" -%}{%- endif -%}
+
+  {%- if forloop.last and forloop.length > 1 and include.short != true %} and {% endif -%}
+  {%- if author_is_self -%}
+    <em>{{ name }}</em>
+  {%- elsif coauthor_url -%}
+    <a href="{{ coauthor_url }}">{{ name }}</a>
+  {%- else -%}
+    {{ name }}
+  {%- endif -%}
+  {%- if marker != "" -%}<sup class="author-mark">{{ marker }}</sup>{%- endif -%}
+  {%- unless forloop.last -%}, {% endunless -%}
+{%- endfor -%}

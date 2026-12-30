@@ -4,6 +4,7 @@ permalink: /tools/
 title: tools
 description: Computational tools I have developed for single-cell data analysis.
 nav: true
+nav_order: 3
 ---
 
 ### [cell2home](https://github.com/Teichlab/cell2home)
